@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>مطعم شاورما سلمة · الرياشي، عمّان</title>
+<meta name="description" content="شاورما سلمة في الرياشي بعمّان — شاورما عربي وصاج على الفحم، سندويشات وسناكات، وصواني عائلية. اطلب عبر واتساب." />
+<meta name="theme-color" content="#1c110c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Reem+Kufi:wght@500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1a0f0a;
+    --roast:#25150d;
+    --espresso:#31201524;
+    --paper:#f8f0e2;
+    --paper-2:#efe1c8;
+    --paper-line:#e4d3b3;
+    --amber:#e27a15;
+    --amber-soft:#f0973a;
+    --ember:#bf4413;
+    --gold:#f4b53d;
+    --herb:#5f7e37;
+    --cream:#f6ede0;
+    --muted:#c9b7a3;
+    --muted-dark:#7c6552;
+    --shadow:0 18px 40px -22px rgba(20,10,4,.55);
+    --radius:18px;
+    --wrap:min(1120px, 92vw);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;
+    font-family:"Tajawal",system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--roast);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{margin:0;line-height:1.15;font-weight:400}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ul{margin:0;padding:0;list-style:none}
+
+  .display{font-family:"Lalezar",cursive}
+  .kufi{font-family:"Reem Kufi",serif}
+
+  .wrap{width:var(--wrap);margin-inline:auto}
+
+  /* ---------- eyebrow ---------- */
+  .eyebrow{
+    font-family:"Reem Kufi",serif;
+    font-size:.82rem;
+    letter-spacing:.02em;
+    color:var(--amber);
+    display:inline-flex;align-items:center;gap:.55rem;
+    margin-bottom:1rem;
+  }
+  .eyebrow::before{
+    content:"";width:26px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--amber),transparent);
+  }
+  section .eyebrow.on-dark{color:var(--gold)}
+  .on-dark.eyebrow::before{background:linear-gradient(90deg,var(--gold),transparent)}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:fixed;inset-inline:0;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:clamp(.7rem,3vw,1.1rem) max(4vw, calc((100vw - var(--wrap))/2));
+    transition:padding .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .site-head.solid{
+    background:rgba(26,15,10,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px -18px rgba(0,0,0,.7);
+    padding-top:.55rem;padding-bottom:.55rem;
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;color:var(--cream)}
+  .brand .mark{flex:none}
+  .brand .name{font-family:"Lalezar",cursive;font-size:1.35rem;line-height:1;color:var(--cream)}
+  .site-head.solid .brand .name{font-size:1.2rem}
+  .nav{display:none}
+  @media(min-width:820px){
+    .nav{display:flex;gap:1.6rem;align-items:center}
+    .nav a{color:var(--cream);font-size:.98rem;opacity:.85;transition:opacity .25s,color .25s;position:relative}
+    .nav a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+    .nav a:hover{opacity:1;color:var(--gold)}
+    .nav a:hover::after{transform:scaleX(1)}
+  }
+  .head-cta{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--herb);color:#fff;
+    padding:.6rem 1.05rem;border-radius:999px;
+    font-weight:700;font-size:.92rem;min-height:44px;
+    box-shadow:0 8px 20px -10px rgba(95,126,55,.9);
+    transition:transform .25s var(--ease),background .25s;
+  }
+  .head-cta:hover{transform:translateY(-2px);background:#54702f}
+  @media(max-width:520px){.head-cta span.txt{display:none}.head-cta{padding:.6rem;width:44px;justify-content:center}}
+
+  /* ---------- logotype mark ---------- */
+  .logo-mark{
+    width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle at 50% 38%,#fff6e2,#f4d18c 62%,#e8a63a);
+    display:grid;place-items:center;flex:none;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 6px 14px -8px rgba(0,0,0,.6);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:7rem 0 2.4rem;
+    background:
+      radial-gradient(120% 70% at 80% -10%,rgba(226,122,21,.28),transparent 60%),
+      linear-gradient(180deg,#20130c 0%,#1a0f0a 55%,#160c07 100%);
+    color:var(--cream);
+    overflow:clip;
+  }
+  .hero::after{ /* flame/heat glow */
+    content:"";position:absolute;inset-inline:-10%;bottom:-30%;height:70%;
+    background:radial-gradient(60% 100% at 70% 100%,rgba(191,68,19,.35),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;gap:1.8rem;
+  }
+  .hero-copy{}
+  .hero .tag{
+    font-family:"Reem Kufi",serif;color:var(--gold);
+    font-size:.95rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;
+  }
+  .hero .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(226,122,21,.25)}
+  .hero h1{
+    font-family:"Lalezar",cursive;
+    font-size:clamp(3.4rem,15vw,7rem);
+    line-height:.92;
+    letter-spacing:.01em;
+    text-shadow:0 8px 30px rgba(0,0,0,.4);
+  }
+  .hero h1 .accent{color:var(--amber)}
+  .hero .lede{
+    margin-top:1.15rem;max-width:34ch;
+    font-size:clamp(1.02rem,3.6vw,1.2rem);
+    color:#e9dccb;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem;align-items:center}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:.9rem 1.5rem;border-radius:999px;min-height:48px;
+    font-weight:700;font-size:1.02rem;font-family:"Tajawal",sans-serif;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+    will-change:transform;
+  }
+  .btn-wa{background:linear-gradient(135deg,#25d366,#1eb257);color:#06381d;box-shadow:0 14px 30px -14px rgba(37,211,102,.8)}
+  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 20px 40px -16px rgba(37,211,102,.9)}
+  .btn-ghost{border:1.5px solid rgba(246,237,224,.3);color:var(--cream)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(244,181,61,.08)}
+  .btn svg{flex:none}
+
+  /* rating badge */
+  .rating{
+    display:inline-flex;align-items:center;gap:.7rem;
+    padding:.55rem .95rem .55rem .7rem;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(244,181,61,.35);
+    backdrop-filter:blur(4px);
+  }
+  .rating .num{font-family:"Lalezar",cursive;font-size:1.5rem;color:var(--gold);line-height:1}
+  .rating .stars{display:flex;gap:1px}
+  .rating .stars svg{width:15px;height:15px}
+  .rating .meta{font-size:.76rem;color:var(--muted);line-height:1.3}
+
+  /* hero image wrapped in paper */
+  .hero-photo{
+    position:relative;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
+    aspect-ratio:4/5;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .hero-photo::before{ /* paper corner tab */
+    content:"طازة على الفحم";
+    position:absolute;top:14px;inset-inline-start:14px;z-index:2;
+    background:var(--paper);color:var(--ember);
+    font-family:"Reem Kufi",serif;font-size:.78rem;
+    padding:.3rem .8rem;border-radius:999px;
+    box-shadow:var(--shadow);
+  }
+  @media(min-width:860px){
+    .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem}
+    .hero{padding-top:8rem}
+  }
+
+  /* scrolling marquee strip */
+  .strip{
+    background:var(--amber);color:#231207;
+    font-family:"Reem Kufi",serif;font-size:1rem;
+    overflow:hidden;white-space:nowrap;
+    border-block:2px solid #23120782;
+  }
+  .strip .track{display:inline-flex;gap:2.5rem;padding:.6rem 0;animation:marq 26s linear infinite;will-change:transform}
+  .strip .track span{display:inline-flex;align-items:center;gap:2.5rem}
+  .strip .track span::after{content:"◆";color:#231207a1;font-size:.7rem}
+  @keyframes marq{to{transform:translateX(50%)}} /* RTL scrolls right→left visually */
+  @media(prefers-reduced-motion:reduce){.strip .track{animation:none}}
+
+  /* ---------- generic section ---------- */
+  .section{padding:clamp(3.4rem,9vw,6rem) 0}
+  .section-dark{background:var(--roast);color:var(--cream)}
+  .section-ink{background:var(--ink);color:var(--cream)}
+  .head-2{font-family:"Lalezar",cursive;font-size:clamp(2.1rem,8vw,3.4rem);line-height:1;margin-bottom:.4rem}
+  .section-dark .head-2,.section-ink .head-2{color:var(--cream)}
+  .lead{max-width:52ch;color:var(--muted-dark);font-size:1.05rem}
+  .section-dark .lead,.section-ink .lead{color:#d6c6b3}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;gap:1.8rem}
+  .about-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:5/4;order:-1}
+  .about-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .about-photo:hover img{transform:scale(1.06)}
+  .about-copy p+p{margin-top:1rem}
+  .facts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+  .fact{
+    background:var(--paper-2);border:1px solid var(--paper-line);
+    border-radius:14px;padding:.7rem 1rem;flex:1 1 8rem;min-width:8rem;
+  }
+  .fact .k{font-family:"Lalezar",cursive;font-size:1.6rem;color:var(--ember);line-height:1}
+  .fact .v{font-size:.85rem;color:var(--muted-dark)}
+  @media(min-width:800px){
+    .about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:3rem}
+    .about-photo{order:0}
+  }
+
+  /* ---------- menu ---------- */
+  .menu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2.2rem}
+  .sample-note{
+    font-family:"Reem Kufi",serif;font-size:.8rem;color:var(--gold);
+    background:rgba(244,181,61,.12);border:1px solid rgba(244,181,61,.4);
+    padding:.4rem .85rem;border-radius:999px;
+  }
+  .menu-cats{display:grid;gap:1.4rem}
+  @media(min-width:760px){.menu-cats{grid-template-columns:1fr 1fr;gap:1.4rem 2rem}}
+  .cat{
+    background:linear-gradient(180deg,#2c1b12,#241509);
+    border:1px solid #3c261789;border-radius:var(--radius);
+    padding:1.5rem 1.4rem;
+    position:relative;overflow:hidden;
+  }
+  .cat::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:linear-gradient(var(--amber),var(--ember))}
+  .cat h3{font-family:"Lalezar",cursive;font-size:1.7rem;color:var(--gold);margin-bottom:.2rem;display:flex;align-items:center;gap:.6rem}
+  .cat h3 .ico{font-size:1.2rem;filter:saturate(1.1)}
+  .cat .csub{font-size:.85rem;color:var(--muted);margin-bottom:1.1rem}
+  .item{display:flex;align-items:baseline;gap:.7rem;padding:.6rem 0;border-top:1px dashed #4a301d80}
+  .item:first-of-type{border-top:0}
+  .item .nm{font-weight:700;color:var(--cream);font-size:1.02rem}
+  .item .ds{display:block;font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.4}
+  .item .dots{flex:1;border-bottom:1px dotted #5a3c2680;transform:translateY(-4px)}
+  .item .pr{font-family:"Lalezar",cursive;color:var(--amber-soft);font-size:1.25rem;white-space:nowrap}
+  .item .pr small{font-family:"Tajawal";font-size:.62rem;color:var(--muted);font-weight:400}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px;box-shadow:var(--shadow)}
+  .gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform .9s var(--ease)}
+  .gallery figure:hover img{transform:scale(1.08)}
+  .gallery figure figcaption{
+    position:absolute;inset-inline:0;bottom:0;
+    padding:1.4rem .9rem .7rem;
+    background:linear-gradient(transparent,rgba(20,10,4,.82));
+    color:var(--cream);font-family:"Reem Kufi",serif;font-size:.85rem;
+    transform:translateY(6px);opacity:0;transition:.35s var(--ease);
+  }
+  .gallery figure:hover figcaption{transform:none;opacity:1}
+  .gallery .tall{grid-row:span 2;aspect-ratio:auto}
+  .gallery .tall img{height:100%;aspect-ratio:auto}
+  @media(min-width:720px){
+    .gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+  }
+
+  /* ---------- hours + map ---------- */
+  .visit-grid{display:grid;gap:1.8rem}
+  @media(min-width:860px){.visit-grid{grid-template-columns:.9fr 1.1fr;gap:2.4rem;align-items:stretch}}
+  .hours-card{
+    background:var(--paper);color:var(--roast);
+    border:1px solid var(--paper-line);border-radius:var(--radius);
+    padding:1.7rem 1.5rem;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .hours-card h3{font-family:"Lalezar",cursive;font-size:1.9rem;color:var(--ember);margin-bottom:1rem}
+  .hours-table{width:100%;border-collapse:collapse}
+  .hours-table tr{border-top:1px dashed var(--paper-line)}
+  .hours-table tr:first-child{border-top:0}
+  .hours-table th{text-align:start;font-weight:500;color:var(--roast);padding:.62rem 0;font-size:1rem}
+  .hours-table td{text-align:end;padding:.62rem 0;font-family:"Tajawal";font-weight:700;color:var(--ember);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+  .hours-table tr.today{background:linear-gradient(90deg,transparent,rgba(226,122,21,.1));}
+  .hours-table tr.today th::before{content:"● ";color:var(--herb);font-size:.7rem;vertical-align:middle}
+  .addr{margin-top:auto;padding-top:1.2rem;color:var(--muted-dark);font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+  .map-wrap{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:300px;border:1px solid #3c2617}
+  .map-wrap iframe{width:100%;height:100%;min-height:300px;border:0;display:block;filter:saturate(.92)}
+  .map-dir{
+    position:absolute;bottom:14px;inset-inline-start:14px;
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--roast);color:var(--cream);
+    padding:.7rem 1.15rem;border-radius:999px;min-height:44px;
+    font-weight:700;font-size:.92rem;box-shadow:0 12px 26px -12px rgba(0,0,0,.7);
+    transition:transform .25s var(--ease),background .25s;
+  }
+  .map-dir:hover{transform:translateY(-2px);background:var(--ember)}
+
+  /* ---------- contact CTA ---------- */
+  .contact{
+    background:
+      radial-gradient(90% 120% at 15% 0%,rgba(226,122,21,.35),transparent 55%),
+      linear-gradient(180deg,#20130c,#160c07);
+    color:var(--cream);text-align:center;
+    padding:clamp(3.6rem,11vw,7rem) 0;
+    position:relative;overflow:clip;
+  }
+  .contact h2{font-family:"Lalezar",cursive;font-size:clamp(2.4rem,10vw,4.4rem);line-height:1;margin-bottom:.7rem}
+  .contact h2 .accent{color:var(--gold)}
+  .contact p{max-width:40ch;margin:0 auto 2rem;color:#e6d8c6;font-size:1.08rem}
+  .contact .btn-wa{font-size:1.15rem;padding:1.05rem 2rem}
+  .phone-line{margin-top:1.3rem;font-family:"Reem Kufi",serif;color:var(--muted);font-size:.95rem}
+  .phone-line a{color:var(--gold);direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:var(--muted);padding:2.4rem 0;text-align:center}
+  footer .brand-f{font-family:"Lalezar",cursive;color:var(--cream);font-size:1.5rem;margin-bottom:.3rem}
+  footer .sub{font-size:.9rem}
+  footer .credit{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #3a2417;font-size:.85rem;color:#8b7460;font-family:"Reem Kufi",serif}
+  footer .credit b{color:var(--gold);font-weight:500}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.09s}
+  .reveal[data-d="2"]{transition-delay:.18s}
+  .reveal[data-d="3"]{transition-delay:.27s}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero h1,.hero .lede,.hero-actions,.hero-photo{animation:none!important;opacity:1!important;transform:none!important}
+  }
+
+  /* hero entrance */
+  .hero .anim{opacity:0;transform:translateY(24px);animation:heroin .9s var(--ease) forwards}
+  .hero .tag.anim{animation-delay:.05s}
+  .hero h1.anim{animation-delay:.15s}
+  .hero .lede.anim{animation-delay:.3s}
+  .hero-actions.anim{animation-delay:.42s}
+  .hero-photo.anim{animation:heroin 1s var(--ease) .25s forwards;opacity:0;transform:translateY(30px) scale(.98)}
+  @keyframes heroin{to{opacity:1;transform:none}}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-head" id="head">
+  <a class="brand" href="#top" aria-label="مطعم شاورما سلمة — الصفحة الرئيسية">
+    <span class="logo-mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3c-3.2 0-5.6 1.4-5.6 3.2S8.8 9.4 12 9.4s5.6-1.4 5.6-3.2S15.2 3 12 3Z" fill="#c74d16"/>
+        <path d="M7 7.5c.4 4 .9 8.3 1.3 11.6.1 1 .9 1.6 3.7 1.6s3.6-.6 3.7-1.6c.4-3.3.9-7.6 1.3-11.6-1.3 1-3.2 1.6-5 1.6s-3.7-.6-5-1.6Z" fill="#e8a63a"/>
+        <circle cx="10.4" cy="12.4" r="1" fill="#3a1c08"/><circle cx="13.6" cy="12.4" r="1" fill="#3a1c08"/>
+        <path d="M10.2 14.4c.5.6 3.1.6 3.6 0" stroke="#3a1c08" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="name">سلمة</span>
+  </a>
+  <nav class="nav" aria-label="التنقل">
+    <a href="#about">حكايتنا</a>
+    <a href="#menu">المنيو</a>
+    <a href="#gallery">الصور</a>
+    <a href="#visit">زورونا</a>
+  </nav>
+  <a class="head-cta" href="https://wa.me/962788884964?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7%20%D8%B3%D9%84%D9%85%D8%A9%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B7%D9%84%D8%A8%20%F0%9F%A5%99" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.83-2-.93-.26-.1-.45-.15-.65.15-.19.28-.74.92-.9 1.11-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.34-1.44-.86-.77-1.44-1.72-1.61-2-.17-.29-.02-.44.13-.59.13-.13.29-.34.44-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.08-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5H7.6c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4s1.02 2.78 1.17 2.97c.14.19 2 3.06 4.85 4.29.68.29 1.2.47 1.61.6.68.21 1.29.18 1.78.11.54-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34ZM12.05 21.5h-.02a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.36 9.36 0 0 1-1.44-5A9.42 9.42 0 0 1 18.7 5.3a9.36 9.36 0 0 1 2.76 6.66 9.42 9.42 0 0 1-9.41 9.54ZM20.4 3.6A11.3 11.3 0 0 0 2.3 17.2L.7 23l5.95-1.56a11.3 11.3 0 0 0 5.4 1.38h.01a11.32 11.32 0 0 0 8.34-19.22Z"/></svg>
+    <span class="txt">اطلب واتساب</span>
+  </a>
+</header>
+
+<a id="top"></a>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="tag anim"><span class="dot"></span> شاورما · صاج · سناكات — الرياشي، عمّان</p>
+      <h1 class="display anim">شاورما <span class="accent">سلمة</span></h1>
+      <p class="lede anim">لفّة على الفحم، خبز محمّص، وثومية تخلّيك ترجع. مطعم الحي اللي صار عادة يومية — بسم الله، ما شاء الله.</p>
+      <div class="hero-actions anim">
+        <a class="btn btn-wa" href="https://wa.me/962788884964?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7%20%D8%B3%D9%84%D9%85%D8%A9%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B7%D9%84%D8%A8%20%F0%9F%A5%99" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.83-2-.93-.26-.1-.45-.15-.65.15-.19.28-.74.92-.9 1.11-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.34-1.44-.86-.77-1.44-1.72-1.61-2-.17-.29-.02-.44.13-.59.13-.13.29-.34.44-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.08-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5H7.6c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4s1.02 2.78 1.17 2.97c.14.19 2 3.06 4.85 4.29.68.29 1.2.47 1.61.6.68.21 1.29.18 1.78.11.54-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34ZM20.4 3.6A11.3 11.3 0 0 0 2.3 17.2L.7 23l5.95-1.56a11.3 11.3 0 0 0 5.4 1.38A11.32 11.32 0 0 0 20.4 3.6Z"/></svg>
+          اطلب عبر واتساب
+        </a>
+        <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
+      </div>
+      <div class="hero-actions anim" style="margin-top:1.3rem">
+        <div class="rating" role="img" aria-label="تقييم زبائننا أربعة من خمسة">
+          <span class="num">4.0</span>
+          <span>
+            <span class="stars" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#f4b53d"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+              <svg viewBox="0 0 24 24" fill="#f4b53d"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+              <svg viewBox="0 0 24 24" fill="#f4b53d"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+              <svg viewBox="0 0 24 24" fill="#f4b53d"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+              <svg viewBox="0 0 24 24"><defs><linearGradient id="hg"><stop offset="0%" stop-color="#f4b53d"/><stop offset="0%" stop-color="#f4b53d"/><stop offset="0%" stop-color="#5a4634"/></linearGradient></defs><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z" fill="#5a4634"/></svg>
+            </span>
+            <span class="meta">تقييم زبائننا على خرائط جوجل</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-photo anim" style="margin:0">
+      <img src="assets/photo-1.jpg" alt="لفّة شاورما دجاج طازة بالثومية من مطعم سلمة" width="800" height="1000" fetchpriority="high" />
+    </figure>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="strip" aria-hidden="true">
+  <div class="track">
+    <span>شاورما عربي دجاج<span></span>صاج على الصاج<span></span>ثومية بيتي<span></span>بروستد مقرمش<span></span>صواني عائلية<span></span>حمص · فول · فلافل<span></span></span>
+    <span>شاورما عربي دجاج<span></span>صاج على الصاج<span></span>ثومية بيتي<span></span>بروستد مقرمش<span></span>صواني عائلية<span></span>حمص · فول · فلافل<span></span></span>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <p class="eyebrow kufi">حكاية سلمة</p>
+      <h2 class="head-2 display">من قلب الرياشي</h2>
+      <p class="lead" style="margin-bottom:1.1rem">بدأنا بسيخ شاورما واحد ونيّة صافية: أكل بيتي بطعم يتذكّره الزبون. اليوم صار مطعم سلمة محطة الحي — من طلّاب المدرسة لعائلة كاملة بتطلب صينية للسهرة.</p>
+      <p class="lead">كل لفّة تنشوى على الفحم لحظة الطلب، والثومية بتنعمل عندنا كل يوم. طازة، دافية، ومقادير ما بتتغيّر — هيك تعلّمنا الشاورما الصح.</p>
+      <div class="facts">
+        <div class="fact"><div class="k">4.0<span style="font-size:.9rem">★</span></div><div class="v">تقييم الزبائن</div></div>
+        <div class="fact"><div class="k">100%</div><div class="v">دجاج طازة يومياً</div></div>
+        <div class="fact"><div class="k">16<span style="font-size:.9rem">ساعة</span></div><div class="v">مفتوحين كل يوم</div></div>
+      </div>
+    </div>
+    <figure class="about-photo reveal" data-d="1">
+      <img src="assets/photo-3.jpg" alt="صينية شاورما عربي مع خبز مقرمش وثومية" width="900" height="720" loading="lazy" />
+    </figure>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="section section-ink" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div>
+        <p class="eyebrow kufi on-dark">المنيو</p>
+        <h2 class="head-2 display">شو بتشتهي اليوم؟</h2>
+      </div>
+      <span class="sample-note">الأسعار عيّنة توضيحية · دينار أردني</span>
+    </div>
+
+    <div class="menu-cats">
+      <div class="cat reveal">
+        <h3><span class="ico" aria-hidden="true">🥙</span> الشاورما</h3>
+        <p class="csub">على الفحم، لفّ بالخبز المحمّص</p>
+        <div class="item"><span class="nm">شاورما عربي دجاج<span class="ds">خبز عربي، ثومية، مخلل، بطاطا</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">شاورما صاج دجاج<span class="ds">صاج رفيع، ثومية، خس، خيار مخلل</span></span><span class="dots" aria-hidden="true"></span><span class="pr">0.85 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">شاورما عربي لحمة<span class="ds">لحمة على الفحم، طحينة، بندورة</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.50 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">صحن شاورما دجاج<span class="ds">فرشة خبز، دجاج، ثومية، بطاطا</span></span><span class="dots" aria-hidden="true"></span><span class="pr">3.50 <small>عيّنة</small></span></div>
+      </div>
+
+      <div class="cat reveal" data-d="1">
+        <h3><span class="ico" aria-hidden="true">🍔</span> سندويشات وسناكات</h3>
+        <p class="csub">مقرمش من برّا، طري من جوّا</p>
+        <div class="item"><span class="nm">بروستد دجاج<span class="ds">فيليه مقرمش، صوص، خس بالخبز</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.75 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">زنجر حار<span class="ds">دجاج بانيه سبايسي، مايونيز، مخلل</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.90 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">برجر لحم<span class="ds">قرص لحم مشوي، خضار، صوص خاص</span></span><span class="dots" aria-hidden="true"></span><span class="pr">2.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">فيليه دجاج بالصمون<span class="ds">صمون سمسم، خضار طازة</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.80 <small>عيّنة</small></span></div>
+      </div>
+
+      <div class="cat reveal">
+        <h3><span class="ico" aria-hidden="true">🧆</span> مقبلات وإضافات</h3>
+        <p class="csub">تفتح النفس قبل الطلب</p>
+        <div class="item"><span class="nm">حمص<span class="ds">مع زيت زيتون وكمون</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">فول مدمّس<span class="ds">بالطحينة والليمون</span></span><span class="dots" aria-hidden="true"></span><span class="pr">1.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">فلافل (5 حبات)<span class="ds">مقلية على الطلب</span></span><span class="dots" aria-hidden="true"></span><span class="pr">0.75 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">بطاطا مقلية<span class="ds">مع رشّة بهار سلمة</span></span><span class="dots" aria-hidden="true"></span><span class="pr">0.75 <small>عيّنة</small></span></div>
+      </div>
+
+      <div class="cat reveal" data-d="1">
+        <h3><span class="ico" aria-hidden="true">🍽️</span> صواني وعائلي</h3>
+        <p class="csub">للسهرات والعزايم</p>
+        <div class="item"><span class="nm">صينية شاورما وسط<span class="ds">لفّات مشكّلة، خبز مقرمش، ثومية</span></span><span class="dots" aria-hidden="true"></span><span class="pr">9.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">صينية شاورما كبيرة<span class="ds">تكفي 5–6 أشخاص</span></span><span class="dots" aria-hidden="true"></span><span class="pr">15.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">وجبة عائلية<span class="ds">6 سندويش + بطاطا + مشروبات</span></span><span class="dots" aria-hidden="true"></span><span class="pr">10.00 <small>عيّنة</small></span></div>
+        <div class="item"><span class="nm">وجبة سلمة الخاصة<span class="ds">شاورما + مقبلات + ثومية</span></span><span class="dots" aria-hidden="true"></span><span class="pr">4.50 <small>عيّنة</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section section-dark" id="gallery">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2rem">
+      <p class="eyebrow kufi on-dark">من عنا</p>
+      <h2 class="head-2 display">الأكل بحكي عن حاله</h2>
+    </div>
+    <div class="gallery">
+      <figure class="tall reveal">
+        <img src="assets/photo-1.jpg" alt="لفّة شاورما دجاج بالثومية" loading="lazy" width="600" height="800" />
+        <figcaption>لفّة الشاورما — نجمة المطعم</figcaption>
+      </figure>
+      <figure class="reveal" data-d="1">
+        <img src="assets/photo-3.jpg" alt="صينية شاورما عربي عائلية" loading="lazy" width="600" height="600" />
+        <figcaption>صينية عائلية</figcaption>
+      </figure>
+      <figure class="reveal" data-d="2">
+        <img src="assets/photo-4.jpg" alt="سندويش بروستد دجاج مقرمش" loading="lazy" width="600" height="600" />
+        <figcaption>بروستد مقرمش</figcaption>
+      </figure>
+      <figure class="reveal" data-d="1">
+        <img src="assets/photo-5.jpg" alt="برجر بصمون السمسم من مطعم سلمة" loading="lazy" width="600" height="600" />
+        <figcaption>برجر الصمون</figcaption>
+      </figure>
+      <figure class="reveal" data-d="2">
+        <img src="assets/photo-2.jpg" alt="واجهة مطعم شاورما سلمة في الرياشي بعمّان" loading="lazy" width="600" height="600" />
+        <figcaption>محلّنا في الرياشي</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT (hours + map) ===== -->
+<section class="section" id="visit">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2.2rem">
+      <p class="eyebrow kufi">زورونا</p>
+      <h2 class="head-2 display">أوقات الدوام والموقع</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="hours-card reveal">
+        <h3 class="display">مفتوحين إلك</h3>
+        <table class="hours-table">
+          <tbody>
+            <tr><th>السبت – الأربعاء</th><td>9:00 ص – 1:00 ص</td></tr>
+            <tr><th>الخميس</th><td>9:30 ص – 1:00 ص</td></tr>
+            <tr><th>الجمعة</th><td>9:00 ص – 12:30 ص</td></tr>
+          </tbody>
+        </table>
+        <p class="addr">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf4413" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.4-7-11a7 7 0 0 1 14 0c0 4.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          الرياشي، عمّان، الأردن
+        </p>
+      </div>
+      <div class="map-wrap reveal" data-d="1">
+        <iframe src="https://maps.google.com/maps?q=31.9782425,35.930112699999995&z=17&hl=ar&output=embed" title="موقع مطعم شاورما سلمة على خرائط جوجل" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="map-dir" href="https://maps.google.com/?cid=17888682526962945465&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          احصل على الاتجاهات · Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT CTA ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow kufi on-dark" style="justify-content:center">جاهزين لطلبك</p>
+    <h2 class="display">جوعان؟ <span class="accent">دقّ واتساب</span></h2>
+    <p>أرسل طلبك أو احجز صينيتك مباشرة — بنردّ عليك بسرعة وبنجهّزها طازة.</p>
+    <a class="btn btn-wa" href="https://wa.me/962788884964?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7%20%D8%B3%D9%84%D9%85%D8%A9%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B7%D9%84%D8%A8%20%D8%B7%D9%84%D8%A8%20%F0%9F%A5%99" target="_blank" rel="noopener">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.83-2-.93-.26-.1-.45-.15-.65.15-.19.28-.74.92-.9 1.11-.17.19-.33.21-.62.07-.29-.15-1.23-.45-2.34-1.44-.86-.77-1.44-1.72-1.61-2-.17-.29-.02-.44.13-.59.13-.13.29-.34.44-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.08-.15-.65-1.57-.9-2.15-.24-.57-.48-.49-.65-.5H7.6c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.4s1.02 2.78 1.17 2.97c.14.19 2 3.06 4.85 4.29.68.29 1.2.47 1.61.6.68.21 1.29.18 1.78.11.54-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34ZM20.4 3.6A11.3 11.3 0 0 0 2.3 17.2L.7 23l5.95-1.56a11.3 11.3 0 0 0 5.4 1.38A11.32 11.32 0 0 0 20.4 3.6Z"/></svg>
+      اطلب عبر واتساب
+    </a>
+    <p class="phone-line">أو اتصل مباشرة: <a href="tel:+962788884964" dir="ltr">+962 7 8888 4964</a></p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="brand-f display">مطعم شاورما سلمة</div>
+    <p class="sub">الرياشي، عمّان، الأردن · شاورما · صاج · سناكات</p>
+    <p class="credit">Demo by <b>ARO Solutions</b></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // sticky condensing header
+  var head=document.getElementById('head');
+  var onScroll=function(){ head.classList.toggle('solid', window.scrollY>40); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  // reveal on scroll
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver'in window)){
+    els.forEach(function(e){e.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{threshold:0.14,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  // highlight today's hours row
+  try{
+    var d=new Date().getDay(); // 0 Sun .. 6 Sat
+    var rows=document.querySelectorAll('.hours-table tr');
+    var idx = (d===4)?1 : (d===5)?2 : 0; // Thu=1, Fri=2, else Sat-Wed=0
+    if(rows[idx]) rows[idx].classList.add('today');
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
